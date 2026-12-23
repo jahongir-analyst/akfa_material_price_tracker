@@ -1,192 +1,3 @@
-
-# import streamlit as st
-# import pandas as pd
-
-# from io import BytesIO
-# from datetime import datetime
-
-# from database.database import (
-#     create_table,
-#     get_prices
-# )
-
-
-# # Database jadvalini yaratish
-# create_table()
-
-
-# # Sahifa sozlamalari
-# st.set_page_config(
-#     page_title="AKFA Material Price Tracker",
-#     page_icon="📊",
-#     layout="wide"
-# )
-
-
-# # Vaqtni formatlash
-# def format_time(value):
-#     if not value:
-#         return "Mavjud emas"
-
-#     return datetime.fromisoformat(
-#         value.replace("Z", "+00:00")
-#     ).strftime("%d.%m.%Y %H:%M:%S")
-
-
-# # Ilova sarlavhasi
-# st.title("AKFA Material Price Tracker")
-
-# st.caption("Aluminium va PVC narxlarini kuzatish tizimi")
-
-# st.info("Ma'lumotlar har 2 daqiqada avtomatik yangilanadi.")
-
-
-# # Dashboard'ni har 2 daqiqada yangilash
-# @st.fragment(run_every=120)
-# def dashboard():
-
-#     # Database'dan ma'lumotlarni olish
-#     prices = get_prices()
-
-#     # Har bir mahsulotning eng so'nggi ma'lumotini olish
-#     latest_prices = {}
-
-#     for price in prices:
-#         product_name = price[1]
-
-#         if product_name not in latest_prices:
-#             latest_prices[product_name] = price
-
-#     # Mahsulot narxlarini ko'rsatish
-#     col1, col2 = st.columns(2)
-
-#     with col1:
-#         st.subheader("Aluminium (MAL3)")
-
-#         aluminium = latest_prices.get("Aluminium (MAL3)")
-
-#         if aluminium:
-#             st.metric(
-#                 label="Joriy narx",
-#                 value=f"{aluminium[2]:,.2f}",
-#                 delta=f"{aluminium[3]:+,.2f} {aluminium[4]}"
-#             )
-
-#             st.caption(f"Bozor holati: {aluminium[6]}")
-#             st.caption(f"Sayt yangilagan vaqt: {format_time(aluminium[7])}")
-#             st.caption(f"Tizim olgan vaqt: {format_time(aluminium[8])}")
-
-#         else:
-#             st.warning("Hozircha Aluminium ma'lumotlari mavjud emas.")
-
-#     with col2:
-#         st.subheader("PVC (DPVc1)")
-
-#         pvc = latest_prices.get("PVC (DPVc1)")
-
-#         if pvc:
-#             st.metric(
-#                 label="Joriy narx",
-#                 value=f"{pvc[2]:,.2f}",
-#                 delta=f"{pvc[3]:+,.2f} {pvc[4]}"
-#             )
-
-#             st.caption(f"Bozor holati: {pvc[6]}")
-#             st.caption(f"Sayt yangilagan vaqt: {format_time(pvc[7])}")
-#             st.caption(f"Tizim olgan vaqt: {format_time(pvc[8])}")
-
-#         else:
-#             st.warning("Hozircha PVC ma'lumotlari mavjud emas.")
-
-#     # 7 kunlik narxlar tarixini ko'rsatish
-#     st.divider()
-#     st.header("7 kunlik narxlar tarixi")
-
-#     # Database ma'lumotlarini DataFrame'ga o'tkazish
-#     df = pd.DataFrame(
-#         prices,
-#         columns=[
-#             "id",
-#             "product_name",
-#             "price",
-#             "change",
-#             "change_percent",
-#             "price_direction",
-#             "market_status",
-#             "updated_at",
-#             "fetched_at"
-#         ]
-#     )
-
-#     if not df.empty:
-
-#         # Sana ustunini datetime formatiga o'tkazish
-#         df["fetched_at"] = pd.to_datetime(df["fetched_at"])
-
-#         # Har bir kun va mahsulot uchun oxirgi narxni olish
-#         daily_prices = (
-#             df.sort_values("fetched_at")
-#             .groupby(
-#                 [
-#                     "product_name",
-#                     df["fetched_at"].dt.date
-#                 ]
-#             )
-#             .tail(1)
-#         )
-
-#         # Aluminium grafigi
-#         st.subheader("Aluminium (MAL3)")
-
-#         aluminium_chart = daily_prices[
-#             daily_prices["product_name"] == "Aluminium (MAL3)"
-#         ]
-
-#         if not aluminium_chart.empty:
-#             st.bar_chart(
-#                 aluminium_chart.set_index("fetched_at")["price"]
-#             )
-
-#         # PVC grafigi
-#         st.subheader("PVC (DPVc1)")
-
-#         pvc_chart = daily_prices[
-#             daily_prices["product_name"] == "PVC (DPVc1)"
-#         ]
-
-#         if not pvc_chart.empty:
-#             st.bar_chart(
-#                 pvc_chart.set_index("fetched_at")["price"]
-#             )
-
-#     else:
-#         st.info("Hozircha grafik uchun ma'lumotlar mavjud emas.")
-
-#     # Excel eksport
-#     st.divider()
-
-#     excel_buffer = BytesIO()
-
-#     df.to_excel(
-#         excel_buffer,
-#         index=False,
-#         engine="openpyxl"
-#     )
-
-#     st.download_button(
-#         label="📥 Excel export",
-#         data=excel_buffer.getvalue(),
-#         file_name="akfa_material_prices.xlsx",
-#         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-#         type="primary",
-#         use_container_width=True
-#     )
-
-
-# # Dashboard'ni ishga tushirish
-# dashboard()
-
-
 import base64
 import mimetypes
 import os
@@ -202,7 +13,6 @@ import streamlit as st
 
 from database.database import create_table, get_prices
 
-
 # Sahifa sozlamalari — birinchi Streamlit buyrug'i bo'lishi kerak
 st.set_page_config(
     page_title="AKFA Material Price Tracker",
@@ -212,7 +22,6 @@ st.set_page_config(
 
 # Database jadvalini yaratish
 create_table()
-
 
 # Mahsulotlar
 ALUMINIUM = "Aluminium (MAL3)"
@@ -251,7 +60,6 @@ DB_COLUMNS = [
 MUTED = "#94a3b8"
 GRID = "#1f2630"
 TASHKENT = ZoneInfo("Asia/Tashkent")
-
 
 # Dizayn
 APP_CSS = """
@@ -517,14 +325,12 @@ div[data-testid="stDownloadButton"] button:hover {
 
 st.markdown(APP_CSS, unsafe_allow_html=True)
 
-
 def render_html(markup):
     """HTML kodini Streamlit ichida chiqaradi."""
     st.markdown(
         "".join(line.strip() for line in markup.splitlines()),
         unsafe_allow_html=True,
     )
-
 
 def asset_uri(filename):
     """Assets papkasidagi rasmni Base64 formatida qaytaradi."""
@@ -540,7 +346,6 @@ def asset_uri(filename):
 
     return f"data:{mime};base64,{encoded}"
 
-
 def product_image(product, placeholder_class="ph"):
     uri = asset_uri(PRODUCTS[product]["image"])
 
@@ -553,7 +358,6 @@ def product_image(product, placeholder_class="ph"):
         "</div>"
     )
 
-
 def to_float(value):
     """Matn ichidan sonni ajratib oladi."""
     if value is None:
@@ -564,11 +368,9 @@ def to_float(value):
 
     return float(match.group()) if match else 0.0
 
-
 def is_live(status):
     text = str(status).lower()
     return "open" in text or "real" in text
-
 
 def format_time(value):
     """Vaqtni Toshkent vaqtiga o'tkazib formatlaydi."""
@@ -591,7 +393,6 @@ def format_time(value):
     except (ValueError, TypeError):
         return str(value)
 
-
 def latest_by_product(prices):
     """Har bir mahsulotning eng so'nggi qatorini oladi."""
     latest = {}
@@ -601,7 +402,6 @@ def latest_by_product(prices):
             latest[row[1]] = row
 
     return latest
-
 
 def build_dataframe(prices):
     df = pd.DataFrame(prices, columns=DB_COLUMNS)
@@ -627,7 +427,6 @@ def build_dataframe(prices):
 
     return df
 
-
 def build_daily(df):
     """Har bir mahsulot uchun har kunning oxirgi narxini oladi."""
     clean = df.dropna(subset=["sana", "price"])
@@ -640,7 +439,6 @@ def build_daily(df):
         )
         .tail(1)
     )
-
 
 def week_data(daily, product, end):
     """Oxirgi 7 kunni to'liq sana o'qi bilan qaytaradi."""
@@ -662,7 +460,6 @@ def week_data(daily, product, end):
     data["label"] = data["sana"].dt.strftime("%d.%m")
 
     return data
-
 
 def bar_chart(data, color):
     """7 kunlik ustunli grafik."""
@@ -729,7 +526,6 @@ def bar_chart(data, color):
         )
     )
 
-
 def build_excel(df):
     buffer = BytesIO()
 
@@ -743,7 +539,6 @@ def build_excel(df):
     )
 
     return buffer.getvalue()
-
 
 def render_header():
     logo = asset_uri("akfa_logo.png")
@@ -765,12 +560,11 @@ def render_header():
         '<div class="live">'
         '<span><span class="dot"></span><b>Live Data</b></span>'
         '<span class="sep"></span>'
-        "<span>Har 2 daqiqada yangilanadi</span>"
+        "<span>Har 15 daqiqada yangilanadi</span>"
         '<span class="sep"></span>'
         f"<span>🕒 Bugun: {now}</span>"
         "</div></div>"
     )
-
 
 def product_card(product, row):
     color = PRODUCTS[product]["color"]
@@ -822,7 +616,6 @@ def product_card(product, row):
         "</div></div>"
     )
 
-
 def render_products(latest):
     col1, col2 = st.columns(2)
 
@@ -831,7 +624,6 @@ def render_products(latest):
             render_html(
                 product_card(product, latest.get(product))
             )
-
 
 def render_charts(daily, end):
     col1, col2 = st.columns(2)
@@ -857,7 +649,6 @@ def render_charts(daily, end):
                 else:
                     st.info("Grafik uchun ma'lumot yo'q.")
 
-
 def table_row(product, row):
     change = to_float(row[3])
     percent = to_float(row[4])
@@ -881,7 +672,6 @@ def table_row(product, row):
         "</tr>"
     )
 
-
 def render_table(latest):
     rows = "".join(
         table_row(product, latest[product])
@@ -894,7 +684,7 @@ def render_table(latest):
         return
 
     render_html(
-        '<div class="card">'
+        '<div class="card" style="padding: 0; overflow: hidden;">'
         '<table class="ptable"><thead><tr>'
         "<th>Mahsulot</th>"
         "<th>Narx</th>"
@@ -906,11 +696,16 @@ def render_table(latest):
         f"</tr></thead><tbody>{rows}</tbody></table></div>"
     )
 
-
 def render_export(df):
-    _, mid, _ = st.columns([3, 1, 3])
+    left, right = st.columns([4, 1], vertical_alignment="center")
 
-    with mid:
+    with left:
+        render_html(
+            '<div class="section-title" style="margin: 0;">'
+            "So'nggi ma'lumotlar</div>"
+        )
+
+    with right:
         st.download_button(
             "📥 Excel export",
             data=build_excel(df),
@@ -922,10 +717,9 @@ def render_export(df):
             width="stretch",
         )
 
-
-@st.fragment(run_every=120)
+@st.fragment(run_every=300)
 def dashboard():
-    # Har 2 daqiqada faqat dashboard yangilanadi
+    # Har 5 daqiqada (300 soniyada) faqat dashboard yangilanadi
     prices = get_prices()
 
     df = build_dataframe(prices)
@@ -947,13 +741,7 @@ def dashboard():
     )
     render_charts(daily, end)
 
-    render_html(
-        '<div class="section-title">'
-        "So'nggi ma'lumotlar</div>"
-    )
-    render_table(latest)
-
     render_export(df)
-
+    render_table(latest)
 
 dashboard()

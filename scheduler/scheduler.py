@@ -74,16 +74,16 @@ if __name__ == "__main__":
         timezone="Asia/Tashkent"
     )
 
-    # Har 2 daqiqada yangilash
+    # Har 15 daqiqada yangilash
     scheduler.add_job(
         update_prices,
         trigger="interval",
-        minutes=2,
+        minutes=15,
         max_instances=1,
         coalesce=True
     )
 
-    print("Scheduler ishga tushdi. Har 2 daqiqada yangilanadi.")
+    print("Scheduler ishga tushdi. Har 15 daqiqada yangilanadi.")
 
     try:
         scheduler.start()
